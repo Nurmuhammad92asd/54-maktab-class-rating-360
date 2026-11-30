@@ -1,69 +1,385 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tizimga kirish | 54-MAKTAB</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root { --primary: #2563EB; --bg: #F8FAFC; --text: #1E293B; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', sans-serif; background: var(--bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-  .login-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 400px; text-align: center; }
-  .login-card h2 { color: var(--text); margin-bottom: 30px; font-size: 24px; }
-  input { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 15px; font-family: inherit; }
-  input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-  button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-  button:hover { background: #1D4ED8; }
-  #msg { color: #EF4444; margin-top: 15px; font-size: 14px; }
-  a { display: block; margin-top: 20px; color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600;}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563EB">
+
+  <title>Tizimga kirish | 54-MAKTAB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --bg: #F1F5F9;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --danger: #DC2626;
+      --success: #16A34A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, #DBEAFE 0, transparent 40%),
+        radial-gradient(circle at bottom right, #E0E7FF 0, transparent 40%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .login-card {
+      background: #FFFFFF;
+      padding: 40px;
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(15, 23, 42, 0.09);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .logo {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      background: #EFF6FF;
+      color: var(--primary);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .login-card h1 {
+      color: var(--text);
+      margin-bottom: 9px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      transition: 0.2s;
+    }
+
+    input::placeholder {
+      color: #94A3B8;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #msg {
+      display: none;
+      margin-top: 17px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    #msg.error {
+      display: block;
+      color: var(--danger);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+    }
+
+    #msg.success {
+      display: block;
+      color: var(--success);
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+    }
+
+    #msg.info {
+      display: block;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 24px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: #94A3B8;
+      font-size: 11px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 30px 22px;
+      }
+
+      .login-card h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="login-card">
-  <h2>54-MAKTAB TIZIMI</h2>
-  <input id="email" type="email" placeholder="Email manzilingiz">
-  <input id="password" type="password" placeholder="Parolingiz">
-  <button id="loginBtn">Tizimga kirish</button>
-  <p id="msg"></p>
-  <a href="index.html">⬅ Bosh sahifaga qaytish</a>
-</div>
+  <main class="login-card">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase-config.js"></script>
-<script>
-document.getElementById("loginBtn").onclick = async () => {
-  const msg = document.getElementById("msg");
-  msg.textContent = "Tekshirilmoqda...";
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  
-  // 1. Tizimga kirish
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  
-  if (error) { msg.textContent = "Email yoki parol xato!"; return; }
-  
-  const userId = data.user.id;
-  
-  // 2. Foydalanuvchi qaysi rolga tegishli ekanligini aniqlash
-  const { data: staff } = await supabaseClient.from("staff").select("role").eq("id", userId).maybeSingle();
-  
-  if (!staff) {
-    msg.textContent = "Sizning hisobingiz tizimda topilmadi.";
-    await supabaseClient.auth.signOut();
-    return;
-  }
+    <div class="logo">54</div>
 
-  // 3. Rolga qarab yo'naltirish
-  if (staff.role === "admin") {
-    // Admin panelga (u yerdan hamma narsani boshqaradi)
-    window.location.href = "admin.html";
-  } else {
-    // Qolgan barcha xodimlar (hakamlar) staff.html ga o'tadi
-    window.location.href = "staff.html";
-  }
-};
-</script>
+    <h1>54-MAKTAB TIZIMI</h1>
+
+    <p class="subtitle">
+      CLASS RATING 360<br>
+      Tizimga kirish uchun ma'lumotlaringizni kiriting.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Email manzilingiz</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="example@gmail.com"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Parolingiz</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Parolingizni kiriting"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" id="loginBtn">
+        Tizimga kirish
+      </button>
+
+      <p id="msg" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+      ← Bosh sahifaga qaytish
+    </a>
+
+    <div class="footer">
+      © 2026 | 54-MAKTAB CLASS RATING 360
+    </div>
+
+  </main>
+
+  <!-- Supabase kutubxonasi -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Supabase konfiguratsiyasi -->
+  <script src="./supabase-config.js"></script>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const msg = document.getElementById("msg");
+
+    function showMessage(message, type = "error") {
+      msg.textContent = message;
+      msg.className = type;
+    }
+
+    function setLoading(loading) {
+      loginBtn.disabled = loading;
+      loginBtn.textContent = loading
+        ? "Tekshirilmoqda..."
+        : "Tizimga kirish";
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        showMessage("Email va parolni to‘liq kiriting.");
+        return;
+      }
+
+      if (!window.supabaseClient) {
+        showMessage(
+          "Supabase tizimiga ulanish amalga oshmadi. supabase-config.js faylini tekshiring."
+        );
+        console.error(
+          "Supabase konfiguratsiyasi:",
+          window.supabaseConfigError || "Client topilmadi"
+        );
+        return;
+      }
+
+      setLoading(true);
+      showMessage("Hisobingiz tekshirilmoqda...", "info");
+
+      try {
+        // 1. Foydalanuvchini autentifikatsiya qilish
+        const { data: authData, error: authError } =
+          await window.supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (authError) {
+          console.error("Login xatosi:", authError);
+          showMessage("Email yoki parol noto‘g‘ri. Qayta tekshiring.");
+          return;
+        }
+
+        if (!authData.user) {
+          showMessage("Foydalanuvchi ma'lumotlari olinmadi.");
+          return;
+        }
+
+        const userId = authData.user.id;
+
+        // 2. Foydalanuvchi rolini aniqlash
+        const { data: staff, error: staffError } =
+          await window.supabaseClient
+            .from("staff")
+            .select("id, role")
+            .eq("id", userId)
+            .maybeSingle();
+
+        if (staffError) {
+          console.error("Staff jadvali xatosi:", staffError);
+
+          showMessage(
+            "Foydalanuvchi roli tekshirilmadi. Administratorga murojaat qiling."
+          );
+
+          await window.supabaseClient.auth.signOut();
+          return;
+        }
+
+        if (!staff) {
+          showMessage(
+            "Hisobingiz tizimda ro‘yxatdan o‘tmagan. Administratorga murojaat qiling."
+          );
+
+          await window.supabaseClient.auth.signOut();
+          return;
+        }
+
+        // 3. Rolga qarab sahifaga yo'naltirish
+        showMessage("Muvaffaqiyatli kirildi. Sahifa ochilmoqda...", "success");
+
+        if (staff.role === "admin") {
+          window.location.replace("admin.html");
+        } else {
+          window.location.replace("staff.html");
+        }
+
+      } catch (error) {
+        console.error("Tizimga kirishdagi texnik xato:", error);
+
+        showMessage(
+          "Server bilan bog‘lanishda xatolik yuz berdi. Internet va Supabase ulanishini tekshiring."
+        );
+
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+
 </body>
 </html>
