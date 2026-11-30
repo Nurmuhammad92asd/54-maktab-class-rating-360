@@ -1,22 +1,34 @@
 
-// SUPABASE CONFIGURATION
+console.log("1. Supabase konfiguratsiyasi boshlandi");
 
-const SUPABASE_URL = "https://wsqphhkcfanlvoanlqwq.supabase.co";
+(function () {
+  const SUPABASE_URL =
+    "https://wsqphhkcfanlvoanlqwq.supabase.co";
 
-const SUPABASE_ANON_KEY = "sb_publishable_JK4qtIw8FpR7WzFAv_l0Ig_TYJzGq-6";
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_JK4qtIw8FpR7WzFAv_l0Ig_TYJzGq-6";
 
-// Supabase client yaratish
-if (!window.supabase) {
-  throw new Error("Supabase kutubxonasi yuklanmagan!");
-}
+  // Supabase kutubxonasi mavjudligini tekshirish
+  if (!window.supabase) {
+    console.error("Supabase CDN yuklanmagan!");
+    window.supabaseConfigError =
+      "Supabase CDN yuklanmagan. Internet yoki CDN manzilini tekshiring.";
+    return;
+  }
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+  try {
+    // Client yaratish
+    window.supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
 
-// Ulanishni tekshirish
-console.log(
-  "Supabase muvaffaqiyatli ulandi:",
-  Boolean(supabaseClient)
-);
+    console.log("2. Supabase client yaratildi");
+    console.log("3. Client mavjud:", !!window.supabaseClient);
+
+  } catch (error) {
+    console.error("Supabase yaratish xatosi:", error);
+
+    window.supabaseConfigError = error.message;
+  }
+})();
